@@ -4,114 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pullscope: see what git pull brought in</title>
+<link rel="alternate" hreflang="uk" href="https://byhaskell.github.io/vs-pullscope/uk/">
 <meta name="description" content="A VS Code extension that shows what a git pull changed: files, +/- lines per file, and their diffs.">
-<style>
-  :root {
-    --bg: #14130f;
-    --panel: #1d1c17;
-    --line: #2e2c25;
-    --text: #ece8dc;
-    --muted: #9a9484;
-    --add: #7fc77a;
-    --del: #e8786b;
-    --accent: #e9c46a;
-    --mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
-    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, system-ui, sans-serif;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font: 16px/1.6 var(--sans);
-  }
-  main { max-width: 960px; margin: 0 auto; padding: 72px 24px 48px; }
-  a { color: inherit; }
-
-  .brand { font: 600 14px var(--mono); color: var(--accent); letter-spacing: .04em; }
-  h1 {
-    font-size: clamp(36px, 6vw, 60px);
-    line-height: 1.05;
-    letter-spacing: -.02em;
-    margin: 16px 0 20px;
-    max-width: 14ch;
-  }
-  .lead { font-size: 19px; color: var(--muted); max-width: 56ch; margin: 0 0 32px; }
-  .lead b { color: var(--text); font-weight: 500; }
-
-  .actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-  .btn {
-    display: inline-block;
-    padding: 12px 22px;
-    border-radius: 8px;
-    font-weight: 600;
-    text-decoration: none;
-    border: 1px solid var(--line);
-  }
-  .btn.primary { background: var(--accent); color: #1a1708; border-color: var(--accent); }
-  .btn:hover { filter: brightness(1.08); }
-  .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-
-  .demo {
-    margin: 56px 0;
-    display: grid;
-    grid-template-columns: 1fr 1.2fr;
-    gap: 20px;
-    align-items: start;
-  }
-  .card {
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    font: 13px/1.5 var(--mono);
-    overflow: hidden;
-  }
-  .card header {
-    padding: 8px 14px;
-    border-bottom: 1px solid var(--line);
-    color: var(--muted);
-    font-size: 11px;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-  }
-  .toast { padding: 16px; }
-  .toast p { margin: 0 0 14px; }
-  .toast .chip {
-    display: inline-block;
-    padding: 4px 10px;
-    border-radius: 4px;
-    background: #3a5a8c;
-    color: #fff;
-  }
-  .tree { list-style: none; margin: 0; padding: 6px 0; }
-  .tree li { display: flex; gap: 10px; padding: 3px 14px; white-space: nowrap; }
-  .tree li.on { background: #2b2a22; }
-  .tree .dir { color: var(--muted); overflow: hidden; text-overflow: ellipsis; }
-  .add { color: var(--add); }
-  .del { color: var(--del); }
-  .diff { padding: 8px 0; }
-  .diff div { padding: 0 14px; white-space: pre; }
-  .diff .a { background: rgba(127, 199, 122, .12); color: var(--add); }
-  .diff .d { background: rgba(232, 120, 107, .12); color: var(--del); }
-  .side { display: grid; gap: 20px; }
-
-  h2 { font-size: 22px; margin: 0 0 16px; }
-  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 56px; }
-  .steps div { border-top: 1px solid var(--line); padding-top: 14px; color: var(--muted); }
-  .steps b { display: block; color: var(--text); margin-bottom: 4px; }
-  code { font: 14px var(--mono); background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 1px 6px; }
-
-  footer { color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); padding-top: 20px; }
-
-  @media (max-width: 720px) {
-    main { padding-top: 48px; }
-    .demo, .steps { grid-template-columns: 1fr; }
-  }
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main>
-  <div class="brand">PULLSCOPE · VS CODE EXTENSION</div>
+  <div class="top">
+    <div class="brand">PULLSCOPE · VS CODE EXTENSION</div>
+    <nav class="lang"><a href="uk/" lang="uk">УКР</a> · <b>ENG</b></nav>
+  </div>
   <h1>What did that pull just bring in?</h1>
   <p class="lead">
     After every <b>git pull</b>, Pullscope tells you how many commits and files arrived and how many lines changed.

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pullscope: що приніс git pull</title>
+<link rel="alternate" hreflang="en" href="https://byhaskell.github.io/vs-pullscope/">
+<meta name="description" content="Розширення для VS Code, яке показує, що змінив git pull: файли, +/- рядки в кожному та їхні diff.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main>
+  <div class="top">
+    <div class="brand">PULLSCOPE · РОЗШИРЕННЯ ДЛЯ VS CODE</div>
+    <nav class="lang"><b>УКР</b> · <a href="../" lang="en">ENG</a></nav>
+  </div>
+  <h1>Що щойно приніс pull?</h1>
+  <p class="lead">
+    Після кожного <b>git pull</b> Pullscope показує, скільки прийшло комітів і файлів та скільки рядків змінилось.
+    Один клік, і бачите список файлів із <span class="add">+доданими</span> <span class="del">−видаленими</span> рядками; ще один клік відкриває diff.
+  </p>
+  <div class="actions">
+    <a class="btn primary" href="https://github.com/byhaskell/vs-pullscope/releases/latest/download/pullscope.vsix">Завантажити .vsix</a>
+    <a class="btn" href="https://github.com/byhaskell/vs-pullscope">Код на GitHub</a>
+  </div>
+
+  <section class="demo" aria-label="Як це виглядає">
+    <div class="side">
+      <div class="card">
+        <header>Сповіщення</header>
+        <div class="toast">
+          <p>my-app: отримано 3 коміти · 4 файли · <span class="add">+128</span> <span class="del">−19</span></p>
+          <span class="chip">Показати зміни</span>
+        </div>
+      </div>
+      <div class="card">
+        <header>Source Control · Останній pull</header>
+        <ul class="tree">
+          <li class="on">api.ts <span><span class="add">+64</span> <span class="del">−11</span></span> <span class="dir">src/server</span></li>
+          <li>Header.tsx <span><span class="add">+41</span> <span class="del">−6</span></span> <span class="dir">src/ui</span></li>
+          <li>package.json <span><span class="add">+3</span> <span class="del">−2</span></span></li>
+          <li>logo.png <span class="dir">бінарний</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="card">
+      <header>api.ts (a1b2c3d ↔ e4f5a6b)</header>
+      <div class="diff">
+<div>  export async function getUser(id: string) {</div>
+<div class="d">-   const res = await fetch(`/users/${id}`);</div>
+<div class="a">+   const res = await fetch(`/api/v2/users/${id}`, {</div>
+<div class="a">+     headers: authHeaders(),</div>
+<div class="a">+   });</div>
+<div>    if (!res.ok) {</div>
+<div class="d">-     return null;</div>
+<div class="a">+     throw new HttpError(res.status);</div>
+<div>    }</div>
+<div>    return res.json();</div>
+<div>  }</div>
+      </div>
+    </div>
+  </section>
+
+  <h2>Встановлення</h2>
+  <div class="steps">
+    <div><b>1. Завантажте</b> <code>pullscope.vsix</code> з останнього релізу.</div>
+    <div><b>2. Встановіть</b> У VS Code виконайте <code>Extensions: Install from VSIX…</code> і оберіть файл.</div>
+    <div><b>3. Зробіть pull</b> Запустіть <code>git pull</code> з VS Code або з терміналу. Це все.</div>
+  </div>
+
+  <h2>Варто знати</h2>
+  <div class="steps">
+    <div><b>Лише pull</b> Коміти, checkout і reset його не викликають. Merge, fast-forward і rebase pull викликають.</div>
+    <div><b>Усе одразу</b> Кнопка «Відкрити всі зміни» показує всі файли pull в одному вікні diff.</div>
+    <div><b>Українська та англійська</b> Мова береться з VS Code або з налаштування <code>pullscope.language</code>.</div>
+  </div>
+
+  <footer>Ліцензія MIT · <a href="https://github.com/byhaskell/vs-pullscope/releases">Усі релізи</a></footer>
+</main>
+</body>
+</html>
