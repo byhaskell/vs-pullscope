@@ -1,0 +1,104 @@
+{
+  "name": "pullscope",
+  "displayName": "Pullscope",
+  "description": "%description%",
+  "version": "0.1.0",
+  "publisher": "byhaskell",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/byhaskell/vs-pullscope.git"
+  },
+  "homepage": "https://byhaskell.github.io/vs-pullscope/",
+  "bugs": {
+    "url": "https://github.com/byhaskell/vs-pullscope/issues"
+  },
+  "engines": {
+    "vscode": "^1.86.0"
+  },
+  "categories": [
+    "SCM Providers",
+    "Other"
+  ],
+  "keywords": [
+    "git",
+    "pull",
+    "diff",
+    "changes",
+    "incoming"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "extensionDependencies": [
+    "vscode.git"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "views": {
+      "scm": [
+        {
+          "id": "pullscope.lastPull",
+          "name": "%view.lastPull%",
+          "when": "pullscope.hasPull"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "pullscope.showLastPull",
+        "title": "%command.showLastPull%",
+        "category": "Pullscope",
+        "enablement": "pullscope.hasPull"
+      },
+      {
+        "command": "pullscope.openAllChanges",
+        "title": "%command.openAllChanges%",
+        "category": "Pullscope",
+        "icon": "$(diff-multiple)",
+        "enablement": "pullscope.hasPull"
+      }
+    ],
+    "configuration": {
+      "title": "Pullscope",
+      "properties": {
+        "pullscope.language": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "en",
+            "uk"
+          ],
+          "default": "auto",
+          "enumDescriptions": [
+            "%config.language.auto%",
+            "English",
+            "Українська"
+          ],
+          "description": "%config.language%"
+        }
+      }
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "pullscope.openAllChanges",
+          "when": "view == pullscope.lastPull",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "watch": "tsc -watch -p .",
+    "vscode:prepublish": "npm run compile",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "~1.85.0",
+    "@vscode/vsce": "^3.0.0",
+    "typescript": "^5.6.0"
+  }
+}

@@ -1,0 +1,8 @@
+# Changelog
+
+## 0.1.0
+
+- Notification after `git pull` with commit, file and line counts.
+- Last Pull view with per-file `+/-` stats and diffs.
+- Open All Changes: every file of the last pull in one multi-diff editor.
+- Ukrainian translation and the `pullscope.language` setting.
