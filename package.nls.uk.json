@@ -1,6 +1,6 @@
 {
   "description": "Показує, що приніс git pull: змінені файли, +/- рядки в кожному та їхні diff.",
-  "view.lastPull": "Останній pull",
+  "view.lastPull": "Pullscope: останній pull",
   "command.showLastPull": "Показати останній pull",
   "command.openAllChanges": "Відкрити всі зміни",
   "config.language": "Мова повідомлень Pullscope та вкладки «Останній pull».",

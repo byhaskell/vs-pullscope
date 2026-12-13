@@ -1,6 +1,6 @@
 {
   "description": "See what a git pull brought in: files changed, +/- lines per file, and their diffs.",
-  "view.lastPull": "Last Pull",
+  "view.lastPull": "Pullscope: Last Pull",
   "command.showLastPull": "Show Last Pull",
   "command.openAllChanges": "Open All Changes",
   "config.language": "Language of Pullscope notifications and the Last Pull view.",

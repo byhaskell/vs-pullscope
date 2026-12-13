@@ -48,7 +48,7 @@ export async function activate(context: vscode.ExtensionContext) {
     const text = t();
     const repoName = path.basename(pull.repo.rootUri.fsPath);
     view.show(pull);
-    treeView.title = text.lastPull;
+    treeView.title = `Pullscope: ${text.lastPull}`;
     treeView.message = summary(pull);
     treeView.description = repoName;
     await vscode.commands.executeCommand('setContext', 'pullscope.hasPull', true);
