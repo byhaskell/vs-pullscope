@@ -17,7 +17,7 @@ Commits, checkouts and resets never trigger it. Merge, fast-forward and `--rebas
 1. Download [`pullscope.vsix`](https://github.com/byhaskell/vs-pullscope/releases/latest/download/pullscope.vsix) from the [latest release](https://github.com/byhaskell/vs-pullscope/releases/latest).
 2. In VS Code run **Extensions: Install from VSIX…** and pick the file.
 
-Website: https://byhaskell.github.io/vs-pullscope/ ([українською](https://byhaskell.github.io/vs-pullscope/uk/))
+Website: https://byhaskell.github.io/vs-pullscope/ ([ukr](https://byhaskell.github.io/vs-pullscope/uk/))
 
 ## Commands
 
