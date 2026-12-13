@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1
+
+- The Source Control view is now titled "Pullscope: Last Pull", so the extension name stays visible.
+
 ## 0.1.0
 
 - Notification after `git pull` with commit, file and line counts.
